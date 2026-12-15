@@ -42,8 +42,9 @@ const LENS_SKILLS: Record<Exclude<CompanyLens, "All">, Set<string>> = {
   ]),
   "Ohio State": new Set([
     "Digital Strategy",
+    "Website & Audience Research",
     "Web Governance",
-    "UX Strategy & Research",
+    "UX Strategy",
     "Content Strategy",
     "Information Architecture",
     "Design System Governance",
@@ -65,7 +66,7 @@ const LENS_SKILLS: Record<Exclude<CompanyLens, "All">, Set<string>> = {
   ]),
   "CrossCountry Mortgage": new Set([
     "Digital Strategy",
-    "UX Strategy & Research",
+    "UX Strategy",
     "Content Strategy",
     "Information Architecture",
     "Technical & Local SEO",
@@ -90,7 +91,8 @@ const LENS_SKILLS: Record<Exclude<CompanyLens, "All">, Set<string>> = {
   ]),
   "Antenna Group": new Set([
     "Digital Strategy",
-    "UX Strategy & Research",
+    "Website & Audience Research",
+    "UX Strategy",
     "Content Strategy",
     "Information Architecture",
     "Conversion Optimization",

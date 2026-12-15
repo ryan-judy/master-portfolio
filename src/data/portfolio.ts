@@ -79,7 +79,7 @@ export const HERO = {
   headlineStart: "Websites and",
   headlineItalic: "user experiences",
   headlineEnd: "built to perform at scale.",
-  lead: "My work centers on how people experience websites, from information architecture and clear storytelling to the platforms, governance, and marketing technology that keep them running. Currently supporting enterprise MarTech and headless CMS platforms at Bread Financial; previously Web Channel Manager for Ohio State's flagship site, osu.edu.",
+  lead: "My work centers on how people experience websites, from research and strategic communication to the platforms, governance, and marketing technology that keep them running. Currently supporting enterprise MarTech and headless CMS platforms at Bread Financial; previously Web Channel Manager for Ohio State's flagship site, osu.edu.",
   dossier: [
     { label: "Focus", value: "Websites, Digital Strategy & Web Platforms" },
     { label: "Currently", value: "Bread Financial · MarTech Platforms" },
@@ -87,7 +87,7 @@ export const HERO = {
       label: "Previously",
       value: "Ohio State, Antenna Group, CrossCountry Mortgage",
     },
-    { label: "Background", value: "Storytelling + Full-Stack Web" },
+    { label: "Background", value: "Strategic Communication + Full-Stack Web" },
     { label: "Availability", value: "Open to select freelance & advisory" },
   ],
 };
@@ -232,12 +232,13 @@ export const PROJECTS: ProjectItem[] = [
     domain: "epiccleantec.com",
     accentHex: "#2F5D46",
     summary:
-      "Planned and implemented a custom WordPress and HubSpot website for clean-water technology company Epic Cleantec. Directed discovery, information architecture, UX, and content strategy to translate technical sustainability solutions into clear commercial value and B2B lead conversion.",
+      "Led website research, UX strategy, and implementation of a custom WordPress and HubSpot site for clean-water technology company Epic Cleantec. Used stakeholder discovery, audience research, and information architecture to translate technical sustainability solutions into clear commercial value and B2B lead conversion.",
     role: "Web & UX Strategist",
     focus:
-      "Discovery & UX research, information architecture, technical requirements, custom WordPress & HubSpot build, and B2B lead conversion.",
+      "Website & audience research, stakeholder discovery, competitive & content audits, information architecture, custom WordPress & HubSpot build, and B2B lead conversion.",
     scope: [
-      "UX Research & IA",
+      "Website Research",
+      "UX Strategy & IA",
       "Content Strategy",
       "Technical Requirements",
       "WordPress",
@@ -279,12 +280,12 @@ export const EXPERIENCE: ExperienceItem[] = [
     company: "Antenna Group",
     role: "Web & UX Strategist",
     summary:
-      "Led web and UX strategy at an integrated marketing and PR agency serving sustainability, clean energy, and mobility clients. Delivered custom WordPress and HubSpot websites spanning research, strategy, information architecture, design direction, content, and measurable lead conversion.",
+      "Led website research and UX strategy at an integrated marketing and PR agency serving sustainability, clean energy, and mobility clients. Conducted stakeholder discovery, audience and competitive research, site audits, and information architecture to guide custom WordPress and HubSpot builds engineered for clear positioning and lead conversion.",
     highlights: [
-      "UX Research & IA",
+      "Website & Audience Research",
+      "Site Audits & Discovery",
+      "Information Architecture",
       "WordPress & HubSpot",
-      "Content & Lead Conversion",
-      "Client Web Delivery",
     ],
   },
   {
@@ -340,8 +341,9 @@ export const CAPABILITIES: CapabilityColumn[] = [
         label: "Web & UX",
         items: [
           "Digital Strategy",
+          "Website & Audience Research",
           "Web Governance",
-          "UX Strategy & Research",
+          "UX Strategy",
           "Content Strategy",
           "Information Architecture",
           "Design System Governance",
@@ -458,10 +460,10 @@ export const CAPABILITIES: CapabilityColumn[] = [
 export const ABOUT = {
   eyebrow: "About",
   pullQuote:
-    "Great websites pair clear storytelling and intuitive user experience with solid architecture.",
+    "Great websites pair strategic communication and intuitive user experience with solid architecture.",
   paragraphs: [
-    "I'm Ryan Judy, a Columbus-based digital strategist and marketing technologist with a core focus on websites and user experience. Over the past decade, I've worked across higher education, financial services, clean energy, real estate, and agency environments, sitting in the space where brand storytelling, usability, and web platforms come together.",
+    "I'm Ryan Judy, a Columbus-based digital strategist and marketing technologist with a core focus on websites and user experience. Over the past decade, I've worked across higher education, financial services, clean energy, real estate, and agency environments, sitting in the space where strategic communication, usability, and web platforms come together.",
     "At The Ohio State University, I managed digital strategy, UX, SEO/SEM alignment, and web governance for osu.edu, guiding Buckeye UX design system adoption and collaborating across web, mobile, and podcasting channels. Today at Bread Financial, I support enterprise MarTech and headless CMS platforms (Adobe Experience Platform, AEM, and GraphQL) powering high-compliance web and mobile customer experiences.",
-    "My path started in Strategic Communication at Ohio University (E.W. Scripps School of Journalism) and later an intensive full-stack web development bootcamp at Case Western Reserve University. That mix of storytelling and engineering means I care as much about how a message lands as I do about how the CMS, GraphQL layer, and analytics behind it hold up in production.",
+    "My path started in Strategic Communication at Ohio University (E.W. Scripps School of Journalism) and later an intensive full-stack web development bootcamp at Case Western Reserve University. That mix of strategic communication and engineering means I care as much about how a message lands as I do about how the CMS, GraphQL layer, and analytics behind it hold up in production.",
   ],
 };

@@ -259,7 +259,7 @@ export function SelectedWork() {
               <p className="max-w-md text-sm leading-relaxed text-ink-secondary">
                 Personal projects I build outside of day-to-day enterprise work
                 to stay hands-on with code, product design, and interactive
-                storytelling.
+                experiences.
               </p>
             </div>
           </Reveal>
