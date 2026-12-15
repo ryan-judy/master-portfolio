@@ -4,58 +4,122 @@ import { useState } from "react";
 
 type MediaTab = "Watching" | "Reading" | "Listening" | "Playing";
 
-interface SampleMediaItem {
+type ItemTone = "active" | "done" | "queued";
+
+interface RotationItem {
   title: string;
-  creator: string;
-  progress: number;
+  meta: string;
   status: string;
+  tone: ItemTone;
+  note?: string;
 }
 
-const SAMPLE_MEDIA: Record<MediaTab, SampleMediaItem[]> = {
+const ROTATION: Record<MediaTab, RotationItem[]> = {
   Watching: [
-    { title: "Severance (S2)", creator: "Apple TV+", progress: 75, status: "Ep 6 / 8" },
-    { title: "Andor (S2)", creator: "Disney+", progress: 100, status: "Finished" },
-    { title: "Slow Horses", creator: "Apple TV+", progress: 40, status: "In queue" },
+    {
+      title: "Mad Men",
+      meta: "AMC · Rewatch",
+      status: "In progress",
+      tone: "active",
+    },
+    {
+      title: "The Murder of JonBenét Ramsey",
+      meta: "Netflix",
+      status: "Finished",
+      tone: "done",
+    },
+    {
+      title: "Dune: Prophecy",
+      meta: "HBO / Max",
+      status: "Up next",
+      tone: "queued",
+    },
   ],
   Reading: [
-    { title: "The Design of Everyday Things", creator: "Don Norman", progress: 85, status: "Ch 6" },
-    { title: "Thinking in Systems", creator: "Donella Meadows", progress: 50, status: "Halfway" },
-    { title: "Shape Up", creator: "Ryan Singer", progress: 100, status: "Finished" },
+    {
+      title: "Public Access Afterworld",
+      meta: "Jane Schoenbrun · Novel",
+      status: "Reading",
+      tone: "active",
+      note: "Speculative horror/mystery from the filmmaker behind I Saw the TV Glow.",
+    },
   ],
   Listening: [
-    { title: "Acquired: NVIDIA", creator: "Podcast", progress: 65, status: "2h 14m" },
-    { title: "Syntax.fm", creator: "Web Dev Podcast", progress: 100, status: "Weekly" },
-    { title: "Khruangbin: A LA SALA", creator: "Album", progress: 100, status: "On rotation" },
+    {
+      title: "Lost Weekend",
+      meta: "Phoebe Bridgers · Album",
+      status: "On rotation",
+      tone: "active",
+    },
+    {
+      title: "Brennan Wedl",
+      meta: "Brennan Wedl · Album",
+      status: "On rotation",
+      tone: "active",
+    },
+    {
+      title: "Worst Christmas Ever!",
+      meta: "Sufjan Stevens · Holiday",
+      status: "Seasonal spin",
+      tone: "done",
+    },
   ],
   Playing: [
-    { title: "Hades II", creator: "Supergiant Games", progress: 60, status: "In progress" },
-    { title: "Balatro", creator: "LocalThunk", progress: 90, status: "Endless" },
-    { title: "Zelda: Tears of the Kingdom", creator: "Nintendo", progress: 100, status: "Completed" },
+    {
+      title: "GTA VI",
+      meta: "Rockstar Games",
+      status: "Playing",
+      tone: "active",
+    },
+    {
+      title: "Onimusha: Way of the Sword",
+      meta: "Capcom",
+      status: "Playing",
+      tone: "active",
+    },
+    {
+      title: "The Witcher 3: Wild Hunt",
+      meta: "CD Projekt Red",
+      status: "Playing",
+      tone: "active",
+    },
   ],
 };
 
 const TABS: MediaTab[] = ["Watching", "Reading", "Listening", "Playing"];
 
+function dotClassForTone(tone: ItemTone): string {
+  if (tone === "done") return "bg-forest";
+  if (tone === "active") return "bg-accent";
+  return "bg-rule-strong";
+}
+
 export function CurrentsPreview() {
   const [activeTab, setActiveTab] = useState<MediaTab>("Watching");
-  const items = SAMPLE_MEDIA[activeTab];
+  const items = ROTATION[activeTab];
 
   return (
     <div className="flex h-full flex-col justify-between bg-paper-soft/65 p-5 sm:p-6">
       <div>
         <div className="flex items-center justify-between gap-2 pb-3">
-          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
-            Interactive UI Preview
-          </span>
-          <span className="font-mono text-[10px] text-forest">
-            4 media streams
+          <div className="flex items-center gap-2">
+            <span
+              className="h-2 w-2 rounded-full bg-forest"
+              aria-hidden="true"
+            />
+            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink">
+              Currently in Rotation
+            </span>
+          </div>
+          <span className="font-mono text-[10px] text-ink-muted">
+            Tracked in Currents
           </span>
         </div>
 
         {/* Media Type Tabs */}
         <div
           role="tablist"
-          aria-label="Currents media categories"
+          aria-label="What Ryan is watching, reading, listening to, and playing"
           className="grid grid-cols-4 border border-rule bg-paper-bright"
         >
           {TABS.map((tab) => {
@@ -79,42 +143,43 @@ export function CurrentsPreview() {
           })}
         </div>
 
-        {/* Dynamic Media List */}
+        {/* Dynamic Personal Media List */}
         <ul className="mt-3.5 space-y-2.5">
           {items.map((item) => (
             <li
               key={item.title}
-              className="border border-rule bg-paper-bright px-3.5 py-2.5 transition-colors hover:border-rule-strong"
+              className="border border-rule bg-paper-bright px-3.5 py-3 transition-colors hover:border-rule-strong"
             >
-              <div className="flex items-baseline justify-between gap-3">
-                <p className="truncate text-sm font-medium text-ink">
-                  {item.title}
-                </p>
-                <span className="shrink-0 font-mono text-[10px] tabular-nums text-ink-muted">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex min-w-0 items-center gap-2">
+                  <span
+                    className={`h-1.5 w-1.5 shrink-0 rounded-full ${dotClassForTone(
+                      item.tone
+                    )}`}
+                    aria-hidden="true"
+                  />
+                  <p className="truncate text-sm font-medium text-ink">
+                    {item.title}
+                  </p>
+                </div>
+                <span className="shrink-0 border border-rule bg-paper px-2 py-0.5 font-mono text-[10px] text-ink-secondary">
                   {item.status}
                 </span>
               </div>
-              <div className="mt-1.5 flex items-center justify-between gap-3">
-                <span className="text-xs text-ink-muted">{item.creator}</span>
-                <div className="h-1 w-24 overflow-hidden bg-paper-soft">
-                  <div
-                    className="h-full transition-all duration-300"
-                    style={{
-                      width: `${item.progress}%`,
-                      backgroundColor:
-                        item.progress === 100 ? "#2F5D46" : "#B23A24",
-                    }}
-                  />
-                </div>
-              </div>
+              <p className="mt-1 pl-3.5 text-xs text-ink-muted">{item.meta}</p>
+              {item.note && (
+                <p className="mt-2 border-t border-rule/70 pt-2 pl-3.5 text-xs leading-relaxed text-ink-secondary">
+                  {item.note}
+                </p>
+              )}
             </li>
           ))}
         </ul>
       </div>
 
       <div className="mt-4 flex items-center justify-between border-t border-rule pt-3 font-mono text-[10px] text-ink-muted">
-        <span>Unified Queue · React + Full-Stack</span>
-        <span>Click tabs to explore</span>
+        <span>What I&apos;m into right now</span>
+        <span>Click tabs to browse</span>
       </div>
     </div>
   );
