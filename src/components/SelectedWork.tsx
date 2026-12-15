@@ -8,7 +8,6 @@ import {
 } from "@/data/portfolio";
 import { ArrowUpRight, MinusIcon, PlusIcon } from "@/components/Icons";
 import { CurrentsPreview } from "@/components/CurrentsPreview";
-import { RedBrickPreview } from "@/components/RedBrickPreview";
 import { Reveal } from "@/components/Reveal";
 
 const CATEGORIES: ProjectCategory[] = [
@@ -265,101 +264,148 @@ export function SelectedWork() {
           </Reveal>
 
           <div className="space-y-8">
-            {PASSION_PROJECTS.map((project, idx) => (
-              <Reveal key={project.id} delayMs={idx * 70}>
-                <article className="border border-rule bg-paper-bright transition-all hover:border-ink hover:shadow-[5px_5px_0_0_#171614]">
-                  <div className="grid grid-cols-1 lg:grid-cols-12 lg:divide-x lg:divide-rule">
-                    <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-6">
-                      <div>
-                        <div className="flex flex-wrap items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
-                          <span
-                            className={`inline-flex items-center gap-2 ${
-                              project.id === "red-brick"
-                                ? "text-accent"
-                                : "text-forest"
-                            }`}
-                          >
-                            <span
-                              className={`h-1.5 w-1.5 rounded-full ${
-                                project.id === "red-brick"
-                                  ? "bg-accent"
-                                  : "bg-forest"
-                              }`}
-                              aria-hidden="true"
-                            />
-                            {project.status}
-                          </span>
-                          <span aria-hidden="true">·</span>
-                          <span>{project.organization}</span>
-                          <span aria-hidden="true">·</span>
-                          <span>{project.sector}</span>
+            {PASSION_PROJECTS.map((project, idx) => {
+              const hasRotationShelf = project.id === "currents";
+
+              return (
+                <Reveal key={project.id} delayMs={idx * 70}>
+                  <article className="border border-rule bg-paper-bright transition-all hover:border-ink hover:shadow-[5px_5px_0_0_#171614]">
+                    {hasRotationShelf ? (
+                      <div className="grid grid-cols-1 lg:grid-cols-12 lg:divide-x lg:divide-rule">
+                        <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-6">
+                          <div>
+                            <div className="flex flex-wrap items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
+                              <span className="inline-flex items-center gap-2 text-forest">
+                                <span
+                                  className="h-1.5 w-1.5 rounded-full bg-forest"
+                                  aria-hidden="true"
+                                />
+                                {project.status}
+                              </span>
+                              <span aria-hidden="true">·</span>
+                              <span>{project.organization}</span>
+                              <span aria-hidden="true">·</span>
+                              <span>{project.sector}</span>
+                            </div>
+
+                            <h4 className="mt-4 font-serif text-2xl font-normal tracking-tight text-ink sm:text-[2rem]">
+                              {project.title}
+                            </h4>
+
+                            <p className="mt-3 text-[15px] leading-relaxed text-ink-secondary">
+                              {project.summary}
+                            </p>
+
+                            <dl className="mt-6 grid grid-cols-1 gap-4 border-t border-rule pt-5 text-sm sm:grid-cols-2">
+                              <div>
+                                <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
+                                  Role
+                                </dt>
+                                <dd className="mt-1 text-ink">
+                                  {project.role}
+                                </dd>
+                              </div>
+                              <div>
+                                <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
+                                  Stack &amp; Focus
+                                </dt>
+                                <dd className="mt-1 text-ink-secondary">
+                                  {project.scope.join(" · ")}
+                                </dd>
+                              </div>
+                            </dl>
+                          </div>
+
+                          {project.url && (
+                            <div className="mt-7 flex flex-wrap items-center gap-5">
+                              <a
+                                href={project.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="group/btn inline-flex items-center gap-2 bg-ink px-4 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-accent"
+                              >
+                                Preview live app
+                                <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                              </a>
+                              {project.domain && (
+                                <span className="font-mono text-xs text-ink-muted">
+                                  {project.domain}
+                                </span>
+                              )}
+                            </div>
+                          )}
                         </div>
 
-                        <h4 className="mt-4 font-serif text-2xl font-normal tracking-tight text-ink sm:text-[2rem]">
-                          {project.title}
-                        </h4>
-
-                        <p className="mt-3 text-[15px] leading-relaxed text-ink-secondary">
-                          {project.summary}
-                        </p>
-
-                        <dl className="mt-6 grid grid-cols-1 gap-4 border-t border-rule pt-5 text-sm sm:grid-cols-2">
-                          <div>
-                            <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
-                              Role
-                            </dt>
-                            <dd className="mt-1 text-ink">{project.role}</dd>
-                          </div>
-                          <div>
-                            <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
-                              Stack &amp; Focus
-                            </dt>
-                            <dd className="mt-1 text-ink-secondary">
-                              {project.scope.join(" · ")}
-                            </dd>
-                          </div>
-                        </dl>
+                        <div className="border-t border-rule lg:col-span-6 lg:border-t-0">
+                          <CurrentsPreview />
+                        </div>
                       </div>
-
-                      <div className="mt-7 flex flex-wrap items-center gap-5">
-                        {project.url ? (
-                          <>
-                            <a
-                              href={project.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="group/btn inline-flex items-center gap-2 bg-ink px-4 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-accent"
-                            >
-                              Preview live app
-                              <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
-                            </a>
-                            {project.domain && (
-                              <span className="font-mono text-xs text-ink-muted">
-                                {project.domain}
-                              </span>
-                            )}
-                          </>
-                        ) : (
-                          project.note && (
-                            <span className="inline-flex items-center gap-2 border border-rule bg-paper px-3 py-2 font-mono text-[11px] text-ink-secondary">
-                              {project.note}
+                    ) : (
+                      <div className="grid grid-cols-1 lg:grid-cols-12 lg:divide-x lg:divide-rule">
+                        <div className="p-6 sm:p-8 lg:col-span-8">
+                          <div className="flex flex-wrap items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
+                            <span className="inline-flex items-center gap-2 text-accent">
+                              <span
+                                className="h-1.5 w-1.5 rounded-full bg-accent"
+                                aria-hidden="true"
+                              />
+                              {project.status}
                             </span>
-                          )
-                        )}
-                      </div>
-                    </div>
+                            <span aria-hidden="true">·</span>
+                            <span>{project.organization}</span>
+                            <span aria-hidden="true">·</span>
+                            <span>{project.sector}</span>
+                          </div>
 
-                    <div className="border-t border-rule lg:col-span-6 lg:border-t-0">
-                      {project.id === "currents" ? (
-                        <CurrentsPreview />
-                      ) : (
-                        <RedBrickPreview />
-                      )}
-                    </div>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
+                          <h4 className="mt-4 font-serif text-2xl font-normal tracking-tight text-ink sm:text-[2rem]">
+                            {project.title}
+                          </h4>
+
+                          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-ink-secondary">
+                            {project.summary}
+                          </p>
+                        </div>
+
+                        <div className="flex flex-col justify-between gap-6 border-t border-rule bg-paper-soft/45 p-6 sm:p-8 lg:col-span-4 lg:border-t-0">
+                          <div className="space-y-5">
+                            <div>
+                              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
+                                Role
+                              </p>
+                              <p className="mt-1 text-sm text-ink">
+                                {project.role}
+                              </p>
+                            </div>
+
+                            <div>
+                              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
+                                Stack &amp; Focus
+                              </p>
+                              <div className="mt-2 flex flex-wrap gap-1.5">
+                                {project.scope.map((tag) => (
+                                  <span
+                                    key={tag}
+                                    className="border border-rule bg-paper-bright px-2 py-0.5 font-mono text-[11px] text-ink-secondary"
+                                  >
+                                    {tag}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+
+                          {project.note && (
+                            <p className="border-t border-rule pt-4 font-mono text-[11px] text-ink-muted">
+                              {project.note}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    )}
+                  </article>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </div>
