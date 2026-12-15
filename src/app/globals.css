@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-paper: #f6f3ec;
+  --color-paper-soft: #efece3;
+  --color-paper-bright: #faf8f4;
+  --color-ink: #171614;
+  --color-ink-secondary: #4a4741;
+  --color-ink-muted: #726d65;
+  --color-rule: #d8d2c5;
+  --color-rule-strong: #bdb5a4;
+  --color-accent: #b23a24;
+  --color-accent-dark: #8f2d1b;
+  --color-forest: #2f5d46;
+
+  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-ibm-plex-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: #e9d5c8;
+  color: #171614;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile fine architectural grid for hero canvas */
+.architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(23, 22, 20, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 22, 20, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Editorial underline link hover */
+.editorial-link {
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-rule-strong);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition: color 180ms ease, text-decoration-color 180ms ease;
+}
+
+.editorial-link:hover {
+  color: var(--color-accent);
+  text-decoration-color: var(--color-accent);
+}
+
+/* Smooth reveal choreography */
+.reveal-base {
+  transition:
+    opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle animated data-flow dash for architecture explorer */
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+.animate-flow-dash {
+  stroke-dasharray: 4 4;
+  animation: flowDash 1.4s linear infinite;
+}
+
+/* Smooth CSS grid accordion */
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accordion-content[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+/* Hide scrollbars cleanly on horizontally scrollable mobile tab strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-base {
+    transition: none;
+  }
+  .reveal-hidden {
+    opacity: 1;
+    transform: none;
+  }
+  .animate-flow-dash {
+    animation: none;
+  }
+}
