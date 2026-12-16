@@ -16,7 +16,7 @@ interface CommandItem {
 const COMMAND_ITEMS: CommandItem[] = [
   { id: "sec-top", group: "Sections", label: "Overview", subtitle: "Top of page & introduction", href: "#top" },
   { id: "sec-work", group: "Sections", label: "Selected Work", subtitle: "Websites & user experiences", href: "#work" },
-  { id: "sec-passion", group: "Sections", label: "Passion Projects", subtitle: "Currents app & Red Brick game", href: "#passion-projects" },
+  { id: "sec-passion", group: "Sections", label: "Passion Projects", subtitle: "Currents app & A Campus Tale game", href: "#passion-projects" },
   { id: "sec-exp", group: "Sections", label: "Experience & Education", subtitle: "2014-Present career ledger", href: "#experience" },
   { id: "sec-cap", group: "Sections", label: "Capabilities", subtitle: "Interactive strategy, MarTech & web matrix", href: "#capabilities" },
   { id: "sec-about", group: "Sections", label: "About", subtitle: "Background & perspective", href: "#about" },

@@ -108,12 +108,12 @@ export const PASSION_PROJECTS: PassionProjectItem[] = [
   },
   {
     id: "red-brick",
-    title: "Red Brick: An Ohio University Tale",
+    title: "A Campus Tale",
     organization: "2.5D Pixel-Art Game",
-    sector: "1990s Campus Zelda-Like",
+    sector: "90s-Inspired Zelda-Like",
     status: "Playtest Build v0.1",
     summary:
-      "A cozy, nostalgic 2.5D pixel-art Zelda-like set on 1990s Ohio University's campus in Athens, Ohio, modeled on the 1992 campus map. Instead of swords, college milestones like a Bobcat ID, The Trapper Keeper, and a Sturdy Umbrella unlock new areas and shortcuts across four academic years.",
+      "A cozy, nostalgic 2.5D pixel-art Zelda-like inspired by 90s college campus life. Instead of swords, college milestones like a student ID, The Trapper Keeper, and a Sturdy Umbrella unlock new areas and shortcuts across four academic years.",
     role: "Creator, Game Designer & Developer",
     scope: ["HTML5 Canvas", "JavaScript (ES Modules)", "2.5D Physics", "Game Design"],
     note: "Milestone 1 Vertical Slice · Local playtest build",
