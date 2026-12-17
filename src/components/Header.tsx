@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { SITE } from "@/data/portfolio";
+import { BrandMark } from "@/components/BrandMark";
 import { CommandPalette } from "@/components/CommandPalette";
 
 const NAV_LINKS = [
@@ -90,13 +91,26 @@ export function Header() {
     <>
       <header className="sticky top-0 z-40 border-b border-rule bg-paper/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3.5 sm:px-8">
-          <div className="flex items-baseline gap-3.5">
+          <div className="flex items-center gap-4">
             <a
               href="#top"
-              className="font-serif text-xl font-medium tracking-tight text-ink transition-colors hover:text-accent"
+              aria-label={`${SITE.name} home`}
+              className="group inline-flex items-center gap-2.5"
             >
-              {SITE.name}
+              <BrandMark className="h-8 w-8 shrink-0 transition-all duration-150 group-hover:-translate-y-0.5 group-hover:shadow-[2px_2px_0_0_#B23A24]" />
+              <span className="flex items-baseline gap-1 font-serif text-[1.22rem] leading-none tracking-[-0.02em] text-ink transition-colors group-hover:text-accent">
+                <span className="font-medium">Ryan</span>
+                <span className="italic font-normal">Judy</span>
+                <span
+                  className="ml-0.5 inline-block h-1.5 w-1.5 bg-accent"
+                  aria-hidden="true"
+                />
+              </span>
             </a>
+            <span
+              className="hidden h-4 w-px bg-rule lg:inline-block"
+              aria-hidden="true"
+            />
             <span className="hidden font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted lg:inline">
               Columbus, OH{columbusTime ? ` · ${columbusTime} ET` : ""}
             </span>

@@ -1,4 +1,6 @@
+import Image from "next/image";
 import { Header } from "@/components/Header";
+import { BrandMark } from "@/components/BrandMark";
 import { SelectedWork } from "@/components/SelectedWork";
 import { CapabilitiesMatrix } from "@/components/CapabilitiesMatrix";
 import { ContactForm } from "@/components/ContactForm";
@@ -19,39 +21,65 @@ export default function HomePage() {
 
       <main>
         {/* Hero Masthead */}
-        <section className="architectural-grid relative overflow-x-clip border-b border-rule pt-14 pb-16 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-24">
+        <section className="architectural-grid relative overflow-x-clip border-b border-rule pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-20">
           <div className="mx-auto max-w-6xl px-6 sm:px-8">
-            <div className="max-w-4xl">
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-accent">
-                {HERO.eyebrow}
-              </p>
+            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+              <div className="lg:col-span-8">
+                <p className="font-mono text-xs uppercase tracking-[0.14em] text-accent">
+                  {HERO.eyebrow}
+                </p>
 
-              <h1 className="mt-5 font-serif text-[2.65rem] leading-[1.04] font-normal tracking-[-0.025em] text-ink sm:text-6xl lg:text-[4.35rem]">
-                {HERO.headlineStart}{" "}
-                <em className="italic">{HERO.headlineItalic}</em>{" "}
-                {HERO.headlineEnd}
-              </h1>
-            </div>
+                <h1 className="mt-5 font-serif text-[2.55rem] leading-[1.05] font-normal tracking-[-0.025em] text-ink sm:text-5xl lg:text-[3.95rem]">
+                  {HERO.headlineStart}{" "}
+                  <em className="italic">{HERO.headlineItalic}</em>{" "}
+                  {HERO.headlineEnd}
+                </h1>
 
-            <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
-              <p className="max-w-2xl text-base leading-relaxed text-ink-secondary sm:text-lg lg:col-span-7">
-                {HERO.lead}
-              </p>
+                <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-secondary sm:text-lg">
+                  {HERO.lead}
+                </p>
 
-              <div className="flex flex-wrap items-center gap-6 lg:col-span-5 lg:justify-end">
-                <a
-                  href="#contact"
-                  className="inline-flex items-center justify-center bg-ink px-5 py-3 text-sm font-medium text-paper transition-all hover:-translate-y-0.5 hover:bg-accent hover:shadow-[3px_3px_0_0_#171614]"
-                >
-                  Start a conversation
-                </a>
-                <a
-                  href="#work"
-                  className="editorial-link inline-flex items-center gap-1.5 text-sm font-medium text-ink"
-                >
-                  Selected work
-                  <ArrowDown className="h-3.5 w-3.5" />
-                </a>
+                <div className="mt-7 flex flex-wrap items-center gap-6">
+                  <a
+                    href="#contact"
+                    className="inline-flex items-center justify-center bg-ink px-5 py-3 text-sm font-medium text-paper transition-all hover:-translate-y-0.5 hover:bg-accent hover:shadow-[3px_3px_0_0_#171614]"
+                  >
+                    Start a conversation
+                  </a>
+                  <a
+                    href="#work"
+                    className="editorial-link inline-flex items-center gap-1.5 text-sm font-medium text-ink"
+                  >
+                    Selected work
+                    <ArrowDown className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              </div>
+
+              {/* Editorial Framed Portrait */}
+              <div className="flex justify-start lg:col-span-4 lg:justify-end">
+                <figure className="w-56 border border-ink bg-paper-bright p-2 shadow-[6px_6px_0_0_#171614] sm:w-64 lg:w-[276px]">
+                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-paper-soft">
+                    <Image
+                      src="/ryan-judy-headshot.jpg"
+                      alt="Ryan Judy"
+                      fill
+                      priority
+                      sizes="(min-width: 1024px) 276px, (min-width: 640px) 256px, 224px"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                  <figcaption className="mt-2 flex items-center justify-between gap-2 px-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-muted">
+                    <span className="inline-flex items-center gap-1.5 text-ink">
+                      <span
+                        className="h-1.5 w-1.5 rounded-full bg-forest"
+                        aria-hidden="true"
+                      />
+                      {SITE.name}
+                    </span>
+                    <span>Columbus, OH</span>
+                  </figcaption>
+                </figure>
               </div>
             </div>
 
@@ -284,9 +312,12 @@ export default function HomePage() {
       {/* Footer / Colophon */}
       <footer className="border-t border-rule bg-paper py-10">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-            <span className="font-serif text-base font-medium text-ink">
-              {SITE.name}
+          <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1">
+            <span className="inline-flex items-center gap-2">
+              <BrandMark className="h-6 w-6 shrink-0" />
+              <span className="font-serif text-base font-medium text-ink">
+                Ryan <span className="italic font-normal">Judy</span>
+              </span>
             </span>
             <span className="font-mono text-[11px] text-ink-muted">
               © {SITE.copyrightYear} · {SITE.location}
