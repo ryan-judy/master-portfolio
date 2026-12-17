@@ -75,7 +75,7 @@ export const SITE = {
 };
 
 export const HERO = {
-  eyebrow: "Columbus, Ohio · Websites, UX & MarTech",
+  eyebrow: "Websites, UX & MarTech",
   headlineStart: "Websites and",
   headlineItalic: "user experiences",
   headlineEnd: "built to perform at scale.",

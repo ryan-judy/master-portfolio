@@ -18,26 +18,6 @@ export function Header() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
   const [progress, setProgress] = useState<number>(0);
-  const [columbusTime, setColumbusTime] = useState<string>("");
-
-  // Live Columbus, Ohio clock (client-only to avoid SSR hydration mismatch)
-  useEffect(() => {
-    function updateClock() {
-      try {
-        const formatted = new Intl.DateTimeFormat("en-US", {
-          timeZone: "America/New_York",
-          hour: "numeric",
-          minute: "2-digit",
-        }).format(new Date());
-        setColumbusTime(formatted);
-      } catch {
-        setColumbusTime("");
-      }
-    }
-    updateClock();
-    const timer = window.setInterval(updateClock, 30_000);
-    return () => window.clearInterval(timer);
-  }, []);
 
   // Reading progress bar + active section spy
   useEffect(() => {
@@ -91,7 +71,7 @@ export function Header() {
     <>
       <header className="sticky top-0 z-40 border-b border-rule bg-paper/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3.5 sm:px-8">
-          <div className="flex items-center gap-4">
+          <div className="flex items-center">
             <a
               href="#top"
               aria-label={`${SITE.name} home`}
@@ -107,13 +87,6 @@ export function Header() {
                 />
               </span>
             </a>
-            <span
-              className="hidden h-4 w-px bg-rule lg:inline-block"
-              aria-hidden="true"
-            />
-            <span className="hidden font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted lg:inline">
-              Columbus, OH{columbusTime ? ` · ${columbusTime} ET` : ""}
-            </span>
           </div>
 
           <div className="hidden items-center gap-6 sm:flex">
